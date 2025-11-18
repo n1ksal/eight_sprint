@@ -97,9 +97,9 @@ func (s ParcelService) Delete(number int) error {
 }
 
 func main() {
-	// настройте подключение к БД
+	db, _ := sql.Open("sqlite", "tracker.db")
+	store := NewParcelStore(db)
 
-	store := // создайте объект ParcelStore функцией NewParcelStore
 	service := NewParcelService(store)
 
 	// регистрация посылки
